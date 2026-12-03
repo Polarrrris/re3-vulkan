@@ -1,4 +1,4 @@
-From 1afa181b0a650bb62f7edc0d1289ed9eb5c4ecb3 Mon Sep 17 00:00:00 2001
+From 13f6c0e5053f2b56629a9804a1e78b73fb75772b Mon Sep 17 00:00:00 2001
 From: Polarrrris <290598624+Polarrrris@users.noreply.github.com>
 Date: Wed, 2 Dec 2026 22:06:03 +0800
 Subject: [PATCH] re3: build with the librw Vulkan backend
@@ -188,12 +188,12 @@ index bf969bd5..cde63301 100644
  
  	psPostRWinit();
 diff --git a/vendor/librw b/vendor/librw
-index 81c9426c..d758fc9a 160000
+index 81c9426c..45afec7c 160000
 --- a/vendor/librw
 +++ b/vendor/librw
 @@ -1 +1 @@
 -Subproject commit 81c9426cdde73717b04ae4dfc0f6c255f74a3a8a
-+Subproject commit d758fc9a655347cb44ebdcf748d367f8e29f4e57
++Subproject commit 45afec7cd97b8f29ea297a6b36e63dd7d3e48b51
 -- 
 2.56.1
 
