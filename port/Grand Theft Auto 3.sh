@@ -41,6 +41,7 @@ export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 
 if glxinfo 2>/dev/null | grep -q "OpenGL version string"; then
   sed -i "/JoystickName/c\JoystickName = $(cat /sys/class/input/js0/device/name)" re3.ini
+  sed -i 's/^FrameLimiter=.*/FrameLimiter=1/' re3.ini  # 30 fps
   $GPTOKEYB "re3_gl" &
   pm_platform_helper "$GAMEDIR/re3_gl"
   ./re3_gl
@@ -50,10 +51,9 @@ fi
 
 export LD_LIBRARY_PATH="$GAMEDIR/libs:$LD_LIBRARY_PATH"
 
-# Vulkan: pace with vsync instead of re3's 30 fps limiter, which busy-waits
-FL=$(sed -n 's/^FrameLimiter=//p' re3.ini)
+# Vulkan: locked to 30 fps (the game's frame limiter) with vsync
 VS=$(sed -n 's/^VSync=//p' re3.ini)
-sed -i -e 's/^FrameLimiter=.*/FrameLimiter=0/' -e 's/^VSync=.*/VSync=1/' re3.ini
+sed -i -e 's/^FrameLimiter=.*/FrameLimiter=1/' -e 's/^VSync=.*/VSync=1/' re3.ini
 
 $GPTOKEYB "re3_vk" &
 pm_platform_helper "$GAMEDIR/re3_vk"
@@ -62,7 +62,7 @@ START=$SECONDS
 # no usable Vulkan driver: re3_vk fails at startup, fall back to OpenGL ES
 if [ $? -ne 0 ] && [ $((SECONDS - START)) -lt 10 ]; then
   pm_gptokeyb_finish
-  sed -i -e "s/^FrameLimiter=.*/FrameLimiter=$FL/" -e "s/^VSync=.*/VSync=$VS/" re3.ini
+  sed -i -e "s/^VSync=.*/VSync=$VS/" re3.ini
   $GPTOKEYB "re3" &
   ./re3
 fi

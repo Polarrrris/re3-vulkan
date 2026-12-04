@@ -188,12 +188,12 @@ index bf969bd5..cde63301 100644
  
  	psPostRWinit();
 diff --git a/vendor/librw b/vendor/librw
-index 81c9426c..45afec7c 160000
+index 81c9426c..e204d554 160000
 --- a/vendor/librw
 +++ b/vendor/librw
 @@ -1 +1 @@
 -Subproject commit 81c9426cdde73717b04ae4dfc0f6c255f74a3a8a
-+Subproject commit 45afec7cd97b8f29ea297a6b36e63dd7d3e48b51
++Subproject commit e204d554c62256882c4d1a046bd3f53883182924
 -- 
 2.56.1
 
